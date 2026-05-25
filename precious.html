@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Precious Onyinyechi — A Tribute</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Bodoni+Moda:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Pinyon+Script&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ivory:    #faf6f0;
+      --warm:     #f2e8d9;
+      --gold:     #b8964e;
+      --gold-lt:  #d4b06a;
+      --amber:    #8a6a2e;
+      --bronze:   #5c4016;
+      --ink:      #1a1410;
+      --charcoal: #2d251c;
+      --muted:    #7a6a58;
+      --accent:   #c47a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    #cur  { position:fixed; width:12px; height:12px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:difference; transition:transform .08s; }
+    #cur2 { position:fixed; width:36px; height:36px; border:1px solid rgba(184,150,78,.45); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left .18s ease,top .18s ease; }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:.55;
+    }
+
+    /* ── CANVAS ── */
+    #starfield { position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+    /* ── HERO ── */
+    .hero {
+      position:relative; z-index:1;
+      min-height:100vh;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:60px 24px;
+      overflow:hidden;
+    }
+
+    /* layered gradient background */
+    .hero-bg {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 20%, rgba(184,150,78,.18) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(196,122,58,.12) 0%, transparent 60%),
+        linear-gradient(170deg, #1a1410 0%, #0e0b07 60%, #1a1208 100%);
+      pointer-events:none;
+    }
+
+    /* ornamental top rule */
+    .hero-rule {
+      display:flex; align-items:center; gap:16px;
+      margin-bottom:40px;
+      animation: fadeUp 1.2s ease both;
+    }
+    .rule-line { width:80px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+    .rule-line.r { background:linear-gradient(270deg,transparent,var(--gold)); }
+    .rule-diamond { color:var(--gold); font-size:.85rem; }
+
+    .eyebrow {
+      font-family:'Tenor Sans',sans-serif;
+      font-size:clamp(.7rem,2vw,.9rem);
+      letter-spacing:.35em;
+      text-transform:uppercase;
+      color:var(--gold);
+      margin-bottom:28px;
+      animation: fadeUp 1s ease .2s both;
+    }
+
+    .hero-name {
+      font-family:'Bodoni Moda',serif;
+      font-size:clamp(3.6rem,13vw,10rem);
+      font-weight:900;
+      font-style:italic;
+      line-height:.95;
+      background:linear-gradient(135deg, #faf6f0 10%, #d4b06a 45%, #b8964e 65%, #8a6a2e 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation: fadeUp 1s ease .35s both;
+      margin-bottom:6px;
+    }
+
+    .hero-surname {
+      font-family:'Bodoni Moda',serif;
+      font-size:clamp(1.6rem,5vw,4rem);
+      font-weight:400;
+      letter-spacing:.25em;
+      color:rgba(250,246,240,.55);
+      animation: fadeUp 1s ease .5s both;
+      margin-bottom:52px;
+    }
+
+    .hero-script {
+      font-family:'Pinyon Script',cursive;
+      font-size:clamp(1.4rem,4vw,2.6rem);
+      color:var(--gold-lt);
+      opacity:.85;
+      animation: fadeUp 1s ease .65s both;
+      margin-bottom:60px;
+      line-height:1.4;
+    }
+
+    .scroll-cue {
+      position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+      font-size:.65rem; letter-spacing:.3em; text-transform:uppercase; color:var(--muted);
+      animation: fadeUp 1.4s ease 1s both, bob 3s ease-in-out 2s infinite;
+    }
+    .scroll-cue .arrow { font-size:1.1rem; color:var(--gold); opacity:.6; }
+
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes bob     { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(9px)} }
+
+    /* ── SECTION SHARED ── */
+    section { position:relative; z-index:1; }
+
+    .container { max-width:860px; margin:0 auto; padding:0 24px; }
+    .container-wide { max-width:1100px; margin:0 auto; padding:0 24px; }
+
+    .sec-label {
+      font-size:.68rem; letter-spacing:.38em; text-transform:uppercase;
+      color:var(--gold); margin-bottom:18px;
+      display:flex; align-items:center; gap:14px;
+    }
+    .sec-label::before { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); max-width:60px; }
+    .sec-label::after  { content:''; flex:1; height:1px; background:linear-gradient(270deg,transparent,var(--gold)); max-width:60px; }
+
+    /* ── INTRO ── */
+    .intro { padding:120px 0 100px; text-align:center; }
+
+    .intro-quote {
+      font-family:'Bodoni Moda',serif;
+      font-size:clamp(1.5rem,4vw,3rem);
+      font-style:italic;
+      font-weight:400;
+      line-height:1.55;
+      color:var(--ivory);
+      max-width:700px;
+      margin:0 auto 56px;
+    }
+    .intro-quote span { color:var(--gold); }
+
+    .intro-body {
+      font-size:clamp(1rem,2.2vw,1.2rem);
+      line-height:1.95;
+      color:rgba(250,246,240,.7);
+      max-width:640px;
+      margin:0 auto;
+    }
+
+    /* reveal */
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity .9s ease, transform .9s ease; }
+    .reveal.in { opacity:1; transform:translateY(0); }
+    .reveal.delay-1 { transition-delay:.15s; }
+    .reveal.delay-2 { transition-delay:.3s; }
+    .reveal.delay-3 { transition-delay:.45s; }
+    .reveal.delay-4 { transition-delay:.6s; }
+
+    /* ── DIVIDER ── */
+    .orn-divider {
+      text-align:center;
+      color:var(--gold);
+      font-size:1.1rem;
+      letter-spacing:1rem;
+      opacity:.35;
+      padding:0 0 100px;
+    }
+
+    /* ── QUALITIES GRID ── */
+    .qualities { padding:0 0 120px; }
+
+    .q-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:2px;
+    }
+
+    .q-card {
+      background:linear-gradient(145deg,rgba(184,150,78,.07),rgba(26,20,16,.9));
+      border:1px solid rgba(184,150,78,.15);
+      padding:48px 36px;
+      position:relative;
+      overflow:hidden;
+      transition:border-color .4s, background .4s;
+    }
+    .q-card:hover {
+      border-color:rgba(184,150,78,.45);
+      background:linear-gradient(145deg,rgba(184,150,78,.13),rgba(26,20,16,.95));
+    }
+    .q-card::after {
+      content:attr(data-num);
+      position:absolute;
+      top:16px; right:20px;
+      font-family:'Bodoni Moda',serif;
+      font-size:3.5rem;
+      font-weight:900;
+      color:rgba(184,150,78,.07);
+      pointer-events:none;
+      line-height:1;
+    }
+
+    .q-icon  { font-size:2rem; margin-bottom:20px; display:block; }
+    .q-title {
+      font-family:'Bodoni Moda',serif;
+      font-size:1.3rem;
+      font-style:italic;
+      color:var(--gold-lt);
+      margin-bottom:14px;
+    }
+    .q-body  { font-size:.95rem; line-height:1.8; color:rgba(250,246,240,.6); }
+
+    /* ── LETTER SECTION ── */
+    .letter { padding:0 0 120px; }
+
+    .letter-wrap {
+      background:linear-gradient(160deg,rgba(184,150,78,.09) 0%,rgba(26,20,16,.85) 60%,rgba(196,122,58,.07) 100%);
+      border:1px solid rgba(184,150,78,.2);
+      padding:clamp(48px,8vw,88px) clamp(32px,6vw,80px);
+      position:relative;
+    }
+    .letter-wrap::before, .letter-wrap::after {
+      content:''; position:absolute;
+      width:40px; height:40px;
+    }
+    .letter-wrap::before {
+      top:0; left:0;
+      border-top:1px solid var(--gold); border-left:1px solid var(--gold);
+    }
+    .letter-wrap::after {
+      bottom:0; right:0;
+      border-bottom:1px solid var(--gold); border-right:1px solid var(--gold);
+    }
+
+    .letter-date {
+      font-size:.78rem; letter-spacing:.3em; color:var(--muted); margin-bottom:40px; text-transform:uppercase;
+    }
+
+    .letter-body {
+      font-family:'Bodoni Moda',serif;
+      font-size:clamp(1.05rem,2.4vw,1.4rem);
+      font-style:italic;
+      font-weight:400;
+      line-height:2;
+      color:var(--ivory);
+    }
+    .letter-body em { color:var(--gold); font-style:normal; font-weight:700; }
+    .letter-body p  { margin-bottom:28px; }
+    .letter-body p:last-child { margin-bottom:0; }
+
+    .letter-sign {
+      margin-top:52px;
+      padding-top:32px;
+      border-top:1px solid rgba(184,150,78,.2);
+      display:flex; align-items:baseline; gap:16px;
+    }
+    .sign-label { font-size:.7rem; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); }
+    .sign-name  {
+      font-family:'Pinyon Script',cursive;
+      font-size:clamp(1.8rem,4vw,2.8rem);
+      color:var(--gold-lt);
+    }
+
+    /* ── TRAITS MARQUEE ── */
+    .marquee-wrap {
+      overflow:hidden;
+      padding:60px 0;
+      border-top:1px solid rgba(184,150,78,.1);
+      border-bottom:1px solid rgba(184,150,78,.1);
+      margin-bottom:120px;
+      position:relative;
+    }
+    .marquee-track {
+      display:flex; gap:56px; width:max-content;
+      animation:scroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state:paused; }
+    .marquee-item {
+      display:flex; align-items:center; gap:20px; white-space:nowrap;
+      font-family:'Tenor Sans',sans-serif;
+      font-size:clamp(.9rem,2vw,1.2rem);
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:rgba(250,246,240,.35);
+    }
+    .marquee-item span { color:var(--gold); font-size:.7rem; }
+    @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── CLOSING ── */
+    .closing {
+      padding:100px 0 140px;
+      text-align:center;
+      background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(184,150,78,.1) 0%, transparent 70%);
+    }
+
+    .closing-main {
+      font-family:'Bodoni Moda',serif;
+      font-size:clamp(2.2rem,7vw,6rem);
+      font-weight:900;
+      font-style:italic;
+      line-height:1.1;
+      color:var(--ivory);
+      margin-bottom:32px;
+    }
+    .closing-main span {
+      display:block;
+      background:linear-gradient(135deg,#faf6f0,#d4b06a,#b8964e);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+
+    .closing-script {
+      font-family:'Pinyon Script',cursive;
+      font-size:clamp(1.5rem,4vw,2.8rem);
+      color:var(--gold-lt);
+      margin-bottom:56px;
+      opacity:.9;
+    }
+
+    .closing-dots {
+      font-size:1.5rem;
+      letter-spacing:.6rem;
+      color:var(--gold);
+      opacity:.5;
+    }
+
+    /* ── PARTICLE SPAWN ── */
+    .spark {
+      position:fixed; pointer-events:none; z-index:2;
+      width:4px; height:4px;
+      border-radius:50%;
+      background:var(--gold);
+      animation:sparkfly .9s ease forwards;
+    }
+    @keyframes sparkfly {
+      0%   { opacity:1; transform:translate(0,0) scale(1); }
+      100% { opacity:0; transform:translate(var(--tx),var(--ty)) scale(0); }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-rule reveal">
+    <div class="rule-line"></div>
+    <div class="rule-diamond">✦</div>
+    <div class="rule-line r"></div>
+  </div>
+
+  <p class="eyebrow">A tribute written by Soludo Gabriel</p>
+
+  <h1 class="hero-name">Precious</h1>
+  <p class="hero-surname">Onyinyechi</p>
+
+  <p class="hero-script">
+    "Some people don't just walk into your world —<br>
+    they become the reason it makes sense."
+  </p>
+
+  <div class="scroll-cue">
+    <span class="arrow">↓</span>
+    Discover her story
+  </div>
+</section>
+
+
+<!-- ═══ INTRO ═══ -->
+<section class="intro">
+  <div class="container">
+    <p class="sec-label reveal">Who she is</p>
+
+    <h2 class="intro-quote reveal delay-1">
+      There are rare people in this world who carry<br>
+      <span>light wherever they go.</span><br>
+      Precious Onyinyechi is one of them.
+    </h2>
+
+    <p class="intro-body reveal delay-2">
+      Her name says everything — <em>Precious</em>. Rare. Valuable. Irreplaceable.
+      And <em>Onyinyechi</em> — what God has given. She is not a coincidence.
+      She is a deliberate gift. The kind of person you only meet once in a lifetime,
+      if you are lucky enough to have God smile on you.
+      Soludo Gabriel counts himself among the fortunate few.
+    </p>
+  </div>
+</section>
+
+<div class="orn-divider">· · · ✦ · · ·</div>
+
+
+<!-- ═══ QUALITIES ═══ -->
+<section class="qualities">
+  <div class="container-wide">
+    <div style="text-align:center;margin-bottom:64px;">
+      <p class="sec-label reveal" style="justify-content:center;">What makes her extraordinary</p>
+    </div>
+
+    <div class="q-grid">
+      <div class="q-card reveal" data-num="01">
+        <span class="q-icon">✨</span>
+        <p class="q-title">Her Radiance</p>
+        <p class="q-body">Precious does not enter a room — she transforms it. There is a warmth she carries that no lamp can replicate, a brightness in her presence that lingers long after she has gone. People feel seen when she is near.</p>
+      </div>
+      <div class="q-card reveal delay-1" data-num="02">
+        <span class="q-icon">💎</span>
+        <p class="q-title">Her Character</p>
+        <p class="q-body">In a world full of performance, she is genuine. Her kindness is not a strategy — it is who she is at her core, bone-deep and unshakeable. To know her is to trust her, completely and without hesitation.</p>
+      </div>
+      <div class="q-card reveal delay-2" data-num="03">
+        <span class="q-icon">🌿</span>
+        <p class="q-title">Her Strength</p>
+        <p class="q-body">She is not fragile. She is soft the way rivers are soft — gentle on the surface, carrying immense power underneath. She has faced storms that would break ordinary people, and she has emerged more beautiful every time.</p>
+      </div>
+      <div class="q-card reveal delay-3" data-num="04">
+        <span class="q-icon">🕊️</span>
+        <p class="q-title">Her Grace</p>
+        <p class="q-body">Everything she does, she does with elegance. Not the cold kind that keeps people away, but the warm kind that makes others feel like they too can carry themselves with dignity. She makes grace look effortless.</p>
+      </div>
+      <div class="q-card reveal delay-1" data-num="05">
+        <span class="q-icon">🔥</span>
+        <p class="q-title">Her Passion</p>
+        <p class="q-body">When Precious cares about something, she gives it everything. There is no half-measure in her. That fire, that absolute commitment to the things and people she loves, is one of the most beautiful things about her.</p>
+      </div>
+      <div class="q-card reveal delay-2" data-num="06">
+        <span class="q-icon">👑</span>
+        <p class="q-title">Her Royalty</p>
+        <p class="q-body">She was born with the bearing of someone who knows her worth — not arrogantly, but assuredly. She walks like she belongs everywhere she goes, because she does. Onyinyechi: God's finest craftsmanship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mtrack"></div>
+</div>
+
+
+<!-- ═══ LETTER ═══ -->
+<section class="letter">
+  <div class="container">
+    <p class="sec-label reveal" style="justify-content:center;margin-bottom:48px;">A personal tribute</p>
+
+    <div class="letter-wrap reveal">
+      <p class="letter-date">Written by Soludo Gabriel &nbsp;·&nbsp; With sincerity &amp; admiration</p>
+
+      <div class="letter-body">
+        <p>
+          Dear <em>Precious Onyinyechi</em>,
+        </p>
+        <p>
+          I have searched for the right words, and I have come to accept that
+          there may not be a perfect combination of them — not in any language —
+          that can fully describe how extraordinary you are.
+          But I will try anyway, because you deserve to know.
+        </p>
+        <p>
+          You are <em>amazing</em>. Not in the casual way people use that word
+          to describe a good meal or a pleasant afternoon — truly, deeply,
+          <em>profoundly amazing</em>. The way you exist in this world,
+          the way you carry your name, the way you make people around you
+          feel like they matter — it is something I have never seen replicated.
+        </p>
+        <p>
+          Your name, <em>Onyinyechi</em> — "what God has given" —
+          has never felt more accurate than when I think about what it means
+          to know you. You are a gift. Not to one person. To everyone fortunate
+          enough to be in your orbit.
+        </p>
+        <p>
+          The world is better because you are in it.
+          And I am grateful — genuinely, sincerely grateful —
+          that our paths have crossed. May life honour you
+          the way you honour the people around you.
+          May you always know how <em>irreplaceable</em> you truly are.
+        </p>
+        <p>
+          With the deepest admiration and respect,
+        </p>
+      </div>
+
+      <div class="letter-sign">
+        <span class="sign-label">Written by</span>
+        <span class="sign-name">Soludo Gabriel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ CLOSING ═══ -->
+<section class="closing">
+  <div class="container">
+    <h2 class="closing-main reveal">
+      One of a kind.
+      <span>Precious Onyinyechi.</span>
+    </h2>
+    <p class="closing-script reveal delay-1">A name the world will not forget.</p>
+    <div class="closing-dots reveal delay-2">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+</section>
+
+
+<script>
+// ── Cursor ──
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  cur2.style.left=mx+'px'; cur2.style.top=my+'px';
+});
+
+// ── Starfield ──
+const canvas=document.getElementById('starfield');
+const ctx=canvas.getContext('2d');
+let W,H,stars=[];
+function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize',resize);
+for(let i=0;i<180;i++) stars.push({
+  x:Math.random()*2000, y:Math.random()*2000,
+  r:Math.random()*1.1+.2,
+  a:Math.random(), da:(Math.random()-.5)*.003,
+  col:Math.random()>.5?'#b8964e':'#faf6f0'
+});
+function drawStars(){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{
+    s.a=Math.max(.05,Math.min(1,s.a+s.da));
+    if(s.a<=.05||s.a>=1) s.da*=-1;
+    ctx.globalAlpha=s.a*.5;
+    ctx.fillStyle=s.col;
+    ctx.beginPath();
+    ctx.arc(s.x%W,s.y%H,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ── Scroll reveal ──
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:.15});
+reveals.forEach(el=>obs.observe(el));
+
+// ── Marquee populate ──
+const words=['Radiant','Precious','Graceful','Unstoppable','Onyinyechi','Gifted','Rare','Luminous','Beloved','Remarkable','Extraordinary','Cherished'];
+const track=document.getElementById('mtrack');
+const doubled=[...words,...words,...words,...words];
+doubled.forEach(w=>{
+  const div=document.createElement('div');
+  div.className='marquee-item';
+  div.innerHTML=`${w} <span>✦</span>`;
+  track.appendChild(div);
+});
+
+// ── Click sparks ──
+document.addEventListener('click',e=>{
+  for(let i=0;i<12;i++){
+    const s=document.createElement('div');
+    s.className='spark';
+    const angle=Math.random()*Math.PI*2;
+    const dist=Math.random()*80+30;
+    s.style.left=e.clientX+'px';
+    s.style.top=e.clientY+'px';
+    s.style.setProperty('--tx',Math.cos(angle)*dist+'px');
+    s.style.setProperty('--ty',Math.sin(angle)*dist+'px');
+    s.style.animationDuration=(.5+Math.random()*.6)+'s';
+    s.style.background=Math.random()>.4?'#b8964e':'#faf6f0';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  }
+});
+</script>
+</body>
+</html>
